@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Graphics Algorithms Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Computer Graphics Algorithms Simulator</h1>
+            <p>Visualize classic line and circle drawing algorithms</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="section">
+                    <h3>Select Algorithm</h3>
+                    <div class="algorithm-buttons">
+                        <button class="algo-btn active" data-algo="dda">DDA Line</button>
+                        <button class="algo-btn" data-algo="bresenham">Bresenham Line</button>
+                        <button class="algo-btn" data-algo="midpoint-circle">Midpoint Circle</button>
+                    </div>
+                </div>
+
+                <!-- Line Input Parameters -->
+                <div class="section input-section" id="line-inputs">
+                    <h3>Line Parameters</h3>
+                    <div class="input-group">
+                        <label>Start Point (x₁, y₁)</label>
+                        <div class="coord-inputs">
+                            <input type="number" id="x1" value="50" placeholder="x₁">
+                            <input type="number" id="y1" value="50" placeholder="y₁">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>End Point (x₂, y₂)</label>
+                        <div class="coord-inputs">
+                            <input type="number" id="x2" value="300" placeholder="x₂">
+                            <input type="number" id="y2" value="200" placeholder="y₂">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Circle Input Parameters -->
+                <div class="section input-section hidden" id="circle-inputs">
+                    <h3>Circle Parameters</h3>
+                    <div class="input-group">
+                        <label>Center Point (xc, yc)</label>
+                        <div class="coord-inputs">
+                            <input type="number" id="xc" value="250" placeholder="xc">
+                            <input type="number" id="yc" value="200" placeholder="yc">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Radius (r)</label>
+                        <input type="number" id="radius" value="100" placeholder="radius" class="full-width">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Display Options</h3>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="showGrid" checked>
+                            Show Grid
+                        </label>
+                        <label>
+                            <input type="checkbox" id="showAxes" checked>
+                            Show Axes
+                        </label>
+                        <label>
+                            <input type="checkbox" id="showPixels" checked>
+                            Show Pixel Markers
+                        </label>
+                        <label>
+                            <input type="checkbox" id="animateDrawing">
+                            Animate Drawing
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="action-buttons">
+                        <button class="btn primary" id="drawBtn">▶ Draw</button>
+                        <button class="btn secondary" id="clearBtn">🗑 Clear</button>
+                    </div>
+                </div>
+
+                <!-- Algorithm Steps Display -->
+                <div class="section">
+                    <h3>Algorithm Steps</h3>
+                    <div class="steps-container" id="stepsContainer">
+                        <p class="placeholder-text">Click "Draw" to see algorithm steps...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas Area -->
+            <div class="canvas-area">
+                <div class="canvas-header">
+                    <span id="algoTitle">DDA Line Drawing Algorithm</span>
+                    <span class="pixel-count" id="pixelCount">Pixels: 0</span>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="graphicsCanvas" width="600" height="500"></canvas>
+                </div>
+                <div class="canvas-footer">
+                    <span id="mouseCoords">Mouse: (-, -)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pixel Table -->
+        <div class="pixel-table-section">
+            <h3>📊 Plotted Pixels Table</h3>
+            <div class="table-wrapper">
+                <table id="pixelTable">
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>X</th>
+                            <th>Y</th>
+                            <th>Decision Parameter</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pixelTableBody">
+                        <tr>
+                            <td colspan="4" class="placeholder-text">No data yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer>
+            <p>Computer Graphics Lab - Line & Circle Drawing Algorithms</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
