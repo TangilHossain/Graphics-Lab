@@ -9,8 +9,8 @@
 <body>
     <div class="container">
         <header>
-            <h1>🎨 Computer Graphics Algorithms Simulator</h1>
-            <p>Visualize classic line and circle drawing algorithms</p>
+            <h1>Computer Graphics Algorithms Simulator</h1>
+            <p>Draw, fill, transform, clip, and visualize hidden-surface techniques</p>
         </header>
 
         <div class="main-content">
@@ -22,6 +22,14 @@
                         <button class="algo-btn active" data-algo="dda">DDA Line</button>
                         <button class="algo-btn" data-algo="bresenham">Bresenham Line</button>
                         <button class="algo-btn" data-algo="midpoint-circle">Midpoint Circle</button>
+                        <button class="algo-btn" data-algo="boundary-fill">Boundary Fill</button>
+                        <button class="algo-btn" data-algo="flood-fill">Flood Fill</button>
+                        <button class="algo-btn" data-algo="transform-2d">2D Transformations</button>
+                        <button class="algo-btn" data-algo="cohen-sutherland">Cohen-Sutherland Clipping</button>
+                        <button class="algo-btn" data-algo="sutherland-hodgman">Sutherland-Hodgman Clipping</button>
+                        <button class="algo-btn" data-algo="back-face-culling">Back-Face Culling</button>
+                        <button class="algo-btn" data-algo="z-buffer">Z-Buffer</button>
+                        <button class="algo-btn" data-algo="painters">Painter's Algorithm</button>
                     </div>
                 </div>
 
@@ -57,6 +65,130 @@
                     <div class="input-group">
                         <label>Radius (r)</label>
                         <input type="number" id="radius" value="100" placeholder="radius" class="full-width">
+                    </div>
+                </div>
+
+                <div class="section input-section hidden" id="fill-inputs">
+                    <h3>Polygon Fill Parameters</h3>
+                    <div class="input-group">
+                        <label>Polygon Vertices (x,y per line)</label>
+                        <textarea id="fillPolygon" class="full-width text-input" rows="5">120,120
+420,100
+500,240
+350,380
+140,320</textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Seed Point (x, y)</label>
+                        <div class="coord-inputs">
+                            <input type="number" id="seedX" value="280" placeholder="seed x">
+                            <input type="number" id="seedY" value="220" placeholder="seed y">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section input-section hidden" id="transform-inputs">
+                    <h3>2D Transformation Parameters</h3>
+                    <div class="input-group">
+                        <label>Object Vertices (x,y per line)</label>
+                        <textarea id="transformPolygon" class="full-width text-input" rows="5">80,80
+180,80
+180,160
+80,160</textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Transformation Type</label>
+                        <select id="transformType" class="full-width select-input">
+                            <option value="translation">Translation</option>
+                            <option value="scaling">Scaling</option>
+                            <option value="rotation">Rotation</option>
+                            <option value="shearing">Shearing</option>
+                            <option value="reflection">Reflection</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Translation (tx, ty)</label>
+                        <div class="coord-inputs">
+                            <input type="number" id="tx" value="120" placeholder="tx">
+                            <input type="number" id="ty" value="70" placeholder="ty">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Scaling (sx, sy)</label>
+                        <div class="coord-inputs">
+                            <input type="number" id="sx" value="1.6" step="0.1" placeholder="sx">
+                            <input type="number" id="sy" value="1.2" step="0.1" placeholder="sy">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Rotation Angle (degrees)</label>
+                        <input type="number" id="rotAngle" value="35" class="full-width" placeholder="angle">
+                    </div>
+                    <div class="input-group">
+                        <label>Shear (shx, shy)</label>
+                        <div class="coord-inputs">
+                            <input type="number" id="shx" value="0.5" step="0.1" placeholder="shx">
+                            <input type="number" id="shy" value="0" step="0.1" placeholder="shy">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Reflection Axis</label>
+                        <select id="reflectionAxis" class="full-width select-input">
+                            <option value="x">Across X-axis</option>
+                            <option value="y">Across Y-axis</option>
+                            <option value="origin">Across Origin</option>
+                            <option value="xy">Across line y = x</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section input-section hidden" id="clip-inputs">
+                    <h3>Clipping Parameters</h3>
+                    <div class="input-group">
+                        <label>Clip Window (xmin, ymin, xmax, ymax)</label>
+                        <div class="quad-inputs">
+                            <input type="number" id="xmin" value="150" placeholder="xmin">
+                            <input type="number" id="ymin" value="120" placeholder="ymin">
+                            <input type="number" id="xmax" value="450" placeholder="xmax">
+                            <input type="number" id="ymax" value="340" placeholder="ymax">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Line for Cohen-Sutherland (x1, y1, x2, y2)</label>
+                        <div class="quad-inputs">
+                            <input type="number" id="clipX1" value="70" placeholder="x1">
+                            <input type="number" id="clipY1" value="90" placeholder="y1">
+                            <input type="number" id="clipX2" value="530" placeholder="x2">
+                            <input type="number" id="clipY2" value="420" placeholder="y2">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Polygon for Sutherland-Hodgman (x,y per line)</label>
+                        <textarea id="clipPolygon" class="full-width text-input" rows="5">90,130
+510,90
+520,270
+430,430
+180,410
+100,250</textarea>
+                    </div>
+                </div>
+
+                <div class="section input-section hidden" id="hidden-inputs">
+                    <h3>Hidden Surface Parameters</h3>
+                    <div class="input-group">
+                        <label>Rotation Around X (degrees)</label>
+                        <input type="number" id="rotX3d" value="20" class="full-width" placeholder="rotX">
+                    </div>
+                    <div class="input-group">
+                        <label>Rotation Around Y (degrees)</label>
+                        <input type="number" id="rotY3d" value="35" class="full-width" placeholder="rotY">
+                    </div>
+                    <div class="input-group">
+                        <label>Model</label>
+                        <select id="model3d" class="full-width select-input">
+                            <option value="cube">Cube</option>
+                            <option value="pyramid">Pyramid</option>
+                        </select>
                     </div>
                 </div>
 
@@ -113,17 +245,17 @@
             </div>
         </div>
 
-        <!-- Pixel Table -->
+        <!-- Data Table -->
         <div class="pixel-table-section">
-            <h3>📊 Plotted Pixels Table</h3>
+            <h3>Algorithm Data Table</h3>
             <div class="table-wrapper">
                 <table id="pixelTable">
                     <thead>
                         <tr>
                             <th>Step</th>
-                            <th>X</th>
-                            <th>Y</th>
-                            <th>Decision Parameter</th>
+                            <th>Value 1</th>
+                            <th>Value 2</th>
+                            <th>Value 3</th>
                         </tr>
                     </thead>
                     <tbody id="pixelTableBody">
@@ -136,7 +268,7 @@
         </div>
 
         <footer>
-            <p>Computer Graphics Lab - Line & Circle Drawing Algorithms</p>
+            <p>Computer Graphics Lab Simulator: Drawing, Filling, Transformations, Clipping, and Hidden Surface Detection</p>
         </footer>
     </div>
 

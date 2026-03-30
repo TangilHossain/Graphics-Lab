@@ -50,6 +50,7 @@ header p {
     padding: 20px;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow-x: hidden;
 }
 
 .section {
@@ -97,6 +98,7 @@ header p {
 /* Input Groups */
 .input-group {
     margin-bottom: 15px;
+    min-width: 0;
 }
 
 .input-group label {
@@ -110,6 +112,7 @@ header p {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+    min-width: 0;
 }
 
 input[type="number"] {
@@ -120,6 +123,44 @@ input[type="number"] {
     border-radius: 8px;
     font-size: 1rem;
     transition: border-color 0.3s;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+textarea,
+select {
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+}
+
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #00d9ff;
+}
+
+.text-input {
+    width: 100%;
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.4;
+}
+
+.select-input {
+    width: 100%;
+}
+
+.quad-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    min-width: 0;
 }
 
 input[type="number"]:focus {
@@ -197,7 +238,7 @@ input[type="number"].full-width {
 
 /* Steps Container */
 .steps-container {
-    max-height: 200px;
+    max-height: 260px;
     overflow-y: auto;
     background: rgba(0, 0, 0, 0.3);
     border-radius: 8px;
@@ -370,6 +411,11 @@ footer {
     canvas {
         width: 100%;
         height: auto;
+    }
+
+    .coord-inputs,
+    .quad-inputs {
+        grid-template-columns: 1fr;
     }
 }
 
