@@ -1041,7 +1041,10 @@ function drawZBuffer() {
 
 function drawPainters() {
     const tris = prepareTriangles().filter((t) => t.facing);
-    const sorted = tris.slice().sort((a, b) => b.avgDepth - a.avgDepth);
+    const sorted = tris.slice().sort((a, b) => {
+        const depthDiff = b.avgDepth - a.avgDepth;
+        return Math.abs(depthDiff) < 1e-6 ? a.id - b.id : depthDiff;
+    });
     sorted.forEach((tri) => drawTriangleProjected(tri, 0.55));
 
     const rows = sorted.slice(0, 300).map((t, i) => [i, t.id, t.avgDepth.toFixed(3), 'painted']);
